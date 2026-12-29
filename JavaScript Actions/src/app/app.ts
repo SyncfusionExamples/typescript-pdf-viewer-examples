@@ -36,22 +36,26 @@ const viewer: PdfViewer = new PdfViewer({
 });
 viewer.appendTo('#PdfViewer');
 
+
+// Add textbox fields with formatting actions
 document.getElementById('addFormatTextboxFields')?.addEventListener('click', function () {
+
+  // Number Format Textbox
   var numberField: any = {
-    name: "NumberField",
+    name: 'NumberField',
     bounds: { X: 146, Y: 200, Width: 200, Height: 24 },
     pageNumber: 1,
     fontSize: 10,
-    color: "black",
-    fontFamily: "Helvetica",
-    backgroundColor: "#daeaf7ff",
-    borderColor: "#303030",
-    alignment: "Left",
+    color: 'black',
+    fontFamily: 'Helvetica',
+    backgroundColor: '#daeaf7ff',
+    borderColor: '#303030',
+    alignment: 'Left',
     isReadOnly: false,
-    visibility: "visible",
+    visibility: 'visible',
     isRequired: false,
     isPrint: true,
-    tooltip: "",
+    tooltip: 'Amount',
     thickness: 1,
     actions: {
       format: {
@@ -59,22 +63,26 @@ document.getElementById('addFormatTextboxFields')?.addEventListener('click', fun
       }
     }
   };
-  viewer.formDesignerModule.addFormField("Textbox", numberField);
+
+  viewer.formDesignerModule.addFormField('Textbox', numberField);
+
+
+  // Percentage Format Textbox
   var percentField: any = {
-    name: "PercentField",
+    name: 'PercentField',
     bounds: { X: 146, Y: 300, Width: 200, Height: 24 },
     pageNumber: 1,
     fontSize: 10,
-    color: "black",
-    fontFamily: "Helvetica",
-    backgroundColor: "#daeaf7ff",
-    borderColor: "#303030",
-    alignment: "Left",
+    color: 'black',
+    fontFamily: 'Helvetica',
+    backgroundColor: '#daeaf7ff',
+    borderColor: '#303030',
+    alignment: 'Left',
     isReadOnly: false,
-    visibility: "visible",
+    visibility: 'visible',
     isRequired: false,
     isPrint: true,
-    tooltip: "",
+    tooltip: 'Percentage field',
     thickness: 1,
     actions: {
       format: {
@@ -82,22 +90,26 @@ document.getElementById('addFormatTextboxFields')?.addEventListener('click', fun
       }
     }
   };
-  viewer.formDesignerModule.addFormField("Textbox", percentField);
+
+  viewer.formDesignerModule.addFormField('Textbox', percentField);
+
+
+  // Special Format Textbox
   var specialField: any = {
-    name: "SpecialField",
+    name: 'SpecialField',
     bounds: { X: 146, Y: 400, Width: 200, Height: 24 },
     pageNumber: 1,
     fontSize: 10,
-    color: "black",
-    fontFamily: "Helvetica",
-    backgroundColor: "#daeaf7ff",
-    borderColor: "#303030",
-    alignment: "Left",
+    color: 'black',
+    fontFamily: 'Helvetica',
+    backgroundColor: '#daeaf7ff',
+    borderColor: '#303030',
+    alignment: 'Left',
     isReadOnly: false,
-    visibility: "visible",
+    visibility: 'visible',
     isRequired: false,
     isPrint: true,
-    tooltip: "",
+    tooltip: 'Special format',
     thickness: 1,
     actions: {
       format: {
@@ -105,22 +117,26 @@ document.getElementById('addFormatTextboxFields')?.addEventListener('click', fun
       }
     }
   };
-  viewer.formDesignerModule.addFormField("Textbox", specialField);
+
+  viewer.formDesignerModule.addFormField('Textbox', specialField);
+
+
+  // Custom Mask Format Textbox
   var maskField: any = {
-    name: "MaskField",
+    name: 'MaskField',
     bounds: { X: 146, Y: 500, Width: 200, Height: 24 },
     pageNumber: 1,
     fontSize: 10,
-    color: "black",
-    fontFamily: "Helvetica",
-    backgroundColor: "#daeaf7ff",
-    borderColor: "#303030",
-    alignment: "Left",
+    color: 'black',
+    fontFamily: 'Helvetica',
+    backgroundColor: '#daeaf7ff',
+    borderColor: '#303030',
+    alignment: 'Left',
     isReadOnly: false,
-    visibility: "visible",
+    visibility: 'visible',
     isRequired: false,
     isPrint: true,
-    tooltip: "",
+    tooltip: 'Mask Field',
     thickness: 1,
     actions: {
       keyPressed: {
@@ -128,12 +144,17 @@ document.getElementById('addFormatTextboxFields')?.addEventListener('click', fun
       }
     }
   };
-  viewer.formDesignerModule.addFormField("Textbox", maskField);
+
+  viewer.formDesignerModule.addFormField('Textbox', maskField);
+
 });
 
-document.getElementById('addFormatDropdownFields')?.addEventListener('click', function () {
+
+// Add dropdown fields with formatting actions
+document.getElementById('addFormatDropDownFields')?.addEventListener('click', function () {
+
   // Number Format Dropdown
-  const numberFormatDropDown: any = {
+  var numberFormatDropDown: any = {
     name: 'NumberFormatDropDown',
     bounds: { X: 446, Y: 200, Width: 200, Height: 24 },
     pageNumber: 1,
@@ -162,9 +183,12 @@ document.getElementById('addFormatDropdownFields')?.addEventListener('click', fu
       }
     }
   };
+
   viewer.formDesignerModule.addFormField('DropDown', numberFormatDropDown);
+
+
   // Percentage Format Dropdown
-  const percentageFormatDropDown: any = {
+  var percentageFormatDropDown: any = {
     name: 'PercentageFormatDropDown',
     bounds: { X: 446, Y: 300, Width: 200, Height: 24 },
     pageNumber: 1,
@@ -193,9 +217,12 @@ document.getElementById('addFormatDropdownFields')?.addEventListener('click', fu
       }
     }
   };
+
   viewer.formDesignerModule.addFormField('DropDown', percentageFormatDropDown);
+
+
   // Special Format Dropdown
-  const specialFormatDropDown: any = {
+  var specialFormatDropDown: any = {
     name: 'SpecialFormatDropDown',
     bounds: { X: 446, Y: 400, Width: 200, Height: 24 },
     pageNumber: 1,
@@ -221,9 +248,12 @@ document.getElementById('addFormatDropdownFields')?.addEventListener('click', fu
       }
     }
   };
+
   viewer.formDesignerModule.addFormField('DropDown', specialFormatDropDown);
+
+
   // Custom Mask Format Dropdown
-  const customMaskDropDown: any = {
+  var customMaskDropDown: any = {
     name: 'CustomMaskDropDown',
     bounds: { X: 446, Y: 500, Width: 200, Height: 24 },
     pageNumber: 1,
@@ -249,5 +279,79 @@ document.getElementById('addFormatDropdownFields')?.addEventListener('click', fu
       }
     }
   };
+
   viewer.formDesignerModule.addFormField('DropDown', customMaskDropDown);
+
+});
+// Add textbox fields with calculation actions
+document.getElementById('addCalculateTextboxFields')?.addEventListener('click', function () {
+
+  // Add Quantity field
+  viewer.formDesignerModule.addFormField('Textbox', {
+    name: 'Quantity',
+    bounds: { X: 146, Y: 700, Width: 200, Height: 24 },
+    tooltip: 'Quantity',
+    pageNumber: 1
+  });
+
+  // Add Price field
+  viewer.formDesignerModule.addFormField('Textbox', {
+    name: 'Price',
+    bounds: { X: 146, Y: 800, Width: 200, Height: 24 },
+    tooltip: 'Price',
+    pageNumber: 1
+  });
+
+  // Add Total field with SUM calculation
+  viewer.formDesignerModule.addFormField('Textbox', {
+    name: 'Total',
+    bounds: { X: 146, Y: 900, Width: 200, Height: 24 },
+    pageNumber: 1,
+    actions: {
+      calculate: {
+        script: 'AFSimple_Calculate("SUM", new Array("Quantity", "Price"))'
+      }
+    }
+  });
+
+});
+
+// Add dropdown fields with calculation actions
+document.getElementById('addCalculateDropDownFields')?.addEventListener('click', function () {
+
+  // Add Qty field
+  viewer.formDesignerModule.addFormField('Textbox', {
+    name: 'Qty',
+    bounds: { X: 446, Y: 700, Width: 200, Height: 24 },
+    tooltip: 'Quantity',
+    value: '4',
+    pageNumber: 1
+  });
+
+  // Add Amount field
+  viewer.formDesignerModule.addFormField('Textbox', {
+    name: 'Amount',
+    bounds: { X: 446, Y: 800, Width: 200, Height: 24 },
+    tooltip: 'Amount',
+    value: '12.5',
+    pageNumber: 1
+  });
+
+  // Add Size dropdown with calculation script
+  viewer.formDesignerModule.addFormField('DropDown', {
+    name: 'Size',
+    bounds: { X: 446, Y: 900, Width: 200, Height: 24 },
+    pageNumber: 1,
+    options: [
+      { itemName: 'Small', itemValue: 'S' },
+      { itemName: 'Large', itemValue: 'L' }
+    ],
+    actions: {
+      calculate: {
+        script: 'var total = AFMakeNumber(this.getField("Amount").value) * AFMakeNumber(this.getField("Qty").value);\n' +
+          'event.value = total > 100 ? "L" : "S";'
+      }
+    }
+  });
+
 });
